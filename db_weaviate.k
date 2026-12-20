@@ -1,7 +1,7 @@
 namespace db_weaviate;
 
 import std;
-import .internal.core;
+import .internal.db_weaviate_core;
 
 struct ObjectStore {
     count:    i64     = 0,
@@ -41,7 +41,7 @@ fn query_objects(s: ObjectStore&, req_id: i64, class_filter: i64, alpha: i64, ce
     var top: i64 = 0;
     for i in 0..s.count {
         if class_filter > 0 && s.class_id[i] != class_filter { continue; }
-        let sc = core::hybrid_score(s.vec_sc[i], s.kw_sc[i], alpha);
+        let sc = db_weaviate_core::hybrid_score(s.vec_sc[i], s.kw_sc[i], alpha);
         if sc >= certainty {
             m += 1;
             if sc > top { top = sc; }

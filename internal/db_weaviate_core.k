@@ -1,4 +1,4 @@
-namespace core;
+namespace db_weaviate_core;
 
 import std;
 
