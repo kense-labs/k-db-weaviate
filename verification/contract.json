@@ -1,0 +1,8 @@
+{
+  "scope": "Weaviate 混合语义检索器，按 alpha(0..100) 融合向量分与关键词分，结合类目与确定度阈值筛选对象。",
+  "domain": "alpha 0/50/100/120、certainty 0/50/80 与类目过滤 0..2 共 36 组语义查询。",
+  "mutant": [
+    "    if req_id <= 0 || alpha < 0 || alpha > 100 || certainty < 0 || certainty > 100 {",
+    "    if req_id <= 0 || alpha < 0 || alpha >= 100 || certainty < 0 || certainty > 100 {"
+  ]
+}
